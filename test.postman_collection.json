@@ -1,0 +1,170 @@
+{
+  "info": {
+    "_postman_id": "06b7cd6b-6b65-452e-bf19-4678c1c7547a",
+    "name": "test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22607347"
+  },
+  "item": [
+    {
+      "name": "topup",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userId\": 1,\r\n  \"amountMinor\": 100000,\r\n  \"currency\": \"NGN\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/topups",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "topups"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Idempotency-Key",
+            "value": "transfer-1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fromUserId\": 1,\r\n  \"toUserId\": 2,\r\n  \"amountMinor\": 250000,\r\n  \"currency\": \"NGN\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/transfers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "transfers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "wallet",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/wallets/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "wallets",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "reconcilition",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"date\": \"2026-12-09\",\r\n  \"reportPath\": \"fixtures/provider-report.json\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/reconciliation",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "reconciliation"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "webhook",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const secret = 'whsec_test_4f8c2a91e6b7';\r",
+              "const hash = CryptoJS.HmacSHA256(pm.request.body.raw, secret).toString(CryptoJS.enc.Hex);\r",
+              "pm.request.headers.upsert({ key: 'X-Provider-Signature', value: hash });"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"evt_1\",\r\n  \"type\": \"succeeded\",\r\n  \"providerReference\": \"prv_9e9f34a1496c5724d35ee852\",\r\n  \"amountMinor\": 100000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/webhooks/provider",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "webhooks",
+            "provider"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

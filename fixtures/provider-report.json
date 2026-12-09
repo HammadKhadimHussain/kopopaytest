@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "payments": [
+    {
+      "providerReference": "prv_demo_matched",
+      "amountMinor": 150000,
+      "currency": "NGN"
+    },
+    {
+      "providerReference": "prv_demo_only_provider",
+      "amountMinor": 2500,
+      "currency": "NGN"
+    },
+    {
+      "providerReference": "prv_demo_amount_mismatch",
+      "amountMinor": 100,
+      "currency": "USD"
+    }
+  ]
+}
